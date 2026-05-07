@@ -1,10 +1,6 @@
 import React from 'react';
-import { View, StyleSheet } from 'react-native';
+import { View } from 'react-native';
 
 export default function OnlyViewLayout() {
-  return <View style={styles.container} />;
+  return <View className="flex-1 bg-slate-50" />;
 }
-
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#f9fafb' },
-});

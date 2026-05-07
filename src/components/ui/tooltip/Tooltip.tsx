@@ -1,22 +1,23 @@
 import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, Text, TouchableOpacity } from 'react-native';
+import { cn } from '@/utils/helper';
 
 export function Tooltip({ children }: { children: React.ReactNode }) {
   return <View>{children}</View>;
 }
 
-export function TooltipTrigger({ children, onPress }: { children: React.ReactNode; onPress: () => void }) {
+export function TooltipTrigger({ children, onPress, className }: { children: React.ReactNode; onPress: () => void; className?: string }) {
   return (
-    <TouchableOpacity onPress={onPress} activeOpacity={0.8}>
+    <TouchableOpacity onPress={onPress} activeOpacity={0.8} className={className}>
       {children}
     </TouchableOpacity>
   );
 }
 
-export function TooltipContent({ children }: { children: React.ReactNode }) {
+export function TooltipContent({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <View style={styles.content}>
-      <Text style={styles.contentText}>{children}</Text>
+    <View className={cn("bg-slate-800 rounded-md py-2 px-3 mt-1", className)}>
+      <Text className="text-white text-[13px]">{children}</Text>
     </View>
   );
 }
@@ -24,8 +25,3 @@ export function TooltipContent({ children }: { children: React.ReactNode }) {
 export function TooltipProvider({ children }: { children: React.ReactNode }) {
   return <View>{children}</View>;
 }
-
-const styles = StyleSheet.create({
-  content: { backgroundColor: '#1f2937', borderRadius: 6, paddingVertical: 8, paddingHorizontal: 12, marginTop: 4 },
-  contentText: { color: '#fff', fontSize: 13 },
-});

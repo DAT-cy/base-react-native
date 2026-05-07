@@ -22,8 +22,8 @@ const Stack = createNativeStackNavigator<RootStackParamList>();
 // Root screen – tự động chuyển hướng theo auth state
 // ============================================================
 function IndexScreen() {
-  const accessToken = useUserStore((s) => s.accessToken);
-  return accessToken ? <LoginPage /> : <HomePage />;
+  const sid = useUserStore((s) => s.sid);
+  return sid ? <HomePage /> : <LoginPage />;
 }
 
 // ============================================================

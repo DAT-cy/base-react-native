@@ -1,38 +1,28 @@
 import React from 'react';
-import { TextInput, View, Text, StyleSheet, TextInputProps } from 'react-native';
+import { TextInput, View, Text, TextInputProps } from 'react-native';
+import { cn } from '@/utils/helper';
 
 export interface InputProps extends TextInputProps {
   label?: string;
   error?: string;
+  className?: string;
+  wrapperClassName?: string;
 }
 
-export function Input({ label, error, style, ...props }: InputProps) {
+export function Input({ label, error, className, wrapperClassName, ...props }: InputProps) {
   return (
-    <View style={styles.wrapper}>
-      {label && <Text style={styles.label}>{label}</Text>}
+    <View className={cn("mb-4", wrapperClassName)}>
+      {label && <Text className="text-sm font-medium mb-1 text-slate-700">{label}</Text>}
       <TextInput
-        style={[styles.input, error && styles.inputError, style]}
+        className={cn(
+          "border border-slate-300 rounded-md py-2 px-3 text-sm text-slate-900 bg-white",
+          error && "border-red-500",
+          className
+        )}
         placeholderTextColor="#9ca3af"
         {...props}
       />
-      {error && <Text style={styles.error}>{error}</Text>}
+      {error && <Text className="text-xs text-red-500 mt-1">{error}</Text>}
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  wrapper: { marginBottom: 16 },
-  label: { fontSize: 14, fontWeight: '500', marginBottom: 4, color: '#374151' },
-  input: {
-    borderWidth: 1,
-    borderColor: '#d1d5db',
-    borderRadius: 6,
-    paddingVertical: 8,
-    paddingHorizontal: 12,
-    fontSize: 14,
-    color: '#111827',
-    backgroundColor: '#fff',
-  },
-  inputError: { borderColor: '#ef4444' },
-  error: { fontSize: 12, color: '#ef4444', marginTop: 4 },
-});

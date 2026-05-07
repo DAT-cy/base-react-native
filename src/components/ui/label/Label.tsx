@@ -1,16 +1,15 @@
 import React from 'react';
-import { Text, StyleSheet, TextProps } from 'react-native';
+import { Text, TextProps } from 'react-native';
+import { cn } from '@/utils/helper';
 
-interface LabelProps extends TextProps {}
+interface LabelProps extends TextProps {
+  className?: string;
+}
 
-export function Label({ children, style, ...props }: LabelProps) {
+export function Label({ children, className, ...props }: LabelProps) {
   return (
-    <Text style={[styles.label, style]} {...props}>
+    <Text className={cn("text-sm font-medium text-slate-700 mb-1", className)} {...props}>
       {children}
     </Text>
   );
 }
-
-const styles = StyleSheet.create({
-  label: { fontSize: 14, fontWeight: '500', color: '#374151', marginBottom: 4 },
-});

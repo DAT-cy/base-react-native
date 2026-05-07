@@ -1,30 +1,22 @@
 import React from 'react';
-import { View, Text, StyleSheet, ViewStyle } from 'react-native';
+import { View, Text, ViewProps, TextProps } from 'react-native';
+import { cn } from '@/utils/helper';
 
-export function Card({ style, children }: { style?: ViewStyle; children?: React.ReactNode }) {
-  return <View style={[styles.card, style]}>{children}</View>;
+export function Card({ className, ...props }: ViewProps & { className?: string }) {
+  return <View className={cn("rounded-lg bg-white shadow-sm border border-slate-200", className)} {...props} />;
 }
-export function CardHeader({ style, children }: { style?: ViewStyle; children?: React.ReactNode }) {
-  return <View style={[styles.header, style]}>{children}</View>;
+export function CardHeader({ className, ...props }: ViewProps & { className?: string }) {
+  return <View className={cn("p-4 border-b border-slate-100", className)} {...props} />;
 }
-export function CardTitle({ children }: { children?: React.ReactNode }) {
-  return <Text style={styles.title}>{children}</Text>;
+export function CardTitle({ className, ...props }: TextProps & { className?: string }) {
+  return <Text className={cn("text-lg font-semibold text-slate-900", className)} {...props} />;
 }
-export function CardDescription({ children }: { children?: React.ReactNode }) {
-  return <Text style={styles.description}>{children}</Text>;
+export function CardDescription({ className, ...props }: TextProps & { className?: string }) {
+  return <Text className={cn("text-sm text-slate-500 mt-1", className)} {...props} />;
 }
-export function CardContent({ style, children }: { style?: ViewStyle; children?: React.ReactNode }) {
-  return <View style={[styles.content, style]}>{children}</View>;
+export function CardContent({ className, ...props }: ViewProps & { className?: string }) {
+  return <View className={cn("p-4", className)} {...props} />;
 }
-export function CardFooter({ style, children }: { style?: ViewStyle; children?: React.ReactNode }) {
-  return <View style={[styles.footer, style]}>{children}</View>;
+export function CardFooter({ className, ...props }: ViewProps & { className?: string }) {
+  return <View className={cn("p-4 border-t border-slate-100 flex-row", className)} {...props} />;
 }
-
-const styles = StyleSheet.create({
-  card: { borderRadius: 8, backgroundColor: '#fff', shadowColor: '#000', shadowOpacity: 0.05, shadowRadius: 4, elevation: 2, borderWidth: 1, borderColor: '#e5e7eb' },
-  header: { padding: 16, borderBottomWidth: 1, borderBottomColor: '#f3f4f6' },
-  title: { fontSize: 18, fontWeight: '600', color: '#111827' },
-  description: { fontSize: 14, color: '#6b7280', marginTop: 4 },
-  content: { padding: 16 },
-  footer: { padding: 16, borderTopWidth: 1, borderTopColor: '#f3f4f6', flexDirection: 'row' },
-});

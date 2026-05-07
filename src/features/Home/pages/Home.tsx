@@ -8,8 +8,11 @@ export default function HomePage() {
   const logout = useUserStore((s) => s.logout);
 
   return (
-    <View style={{ flex : 1 , justifyContent : 'center' , alignItems : 'center' , paddingTop : insets.top }}>
-      <Text style={{   fontSize: 24, fontWeight: 'bold' ,}}>Home page</Text>
+    <View 
+      className="flex-1 justify-center items-center" 
+      style={{ paddingTop: insets.top }}
+    >
+      <Text className="text-2xl font-bold">Home page</Text>
     </View>
   );
 }

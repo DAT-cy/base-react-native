@@ -3,6 +3,7 @@ import { navigationService } from '@/routes';
 import { useUserStore } from '@/stores/user';
 import React, { useState } from 'react';
 import {
+  ActivityIndicator,
   Alert,
   KeyboardAvoidingView,
   Platform,
@@ -10,7 +11,6 @@ import {
   Text,
   TextInput,
   View,
-  ActivityIndicator,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -138,9 +138,8 @@ export default function LoginPage() {
           <Pressable
             onPress={handleLogin}
             disabled={loading}
-            className={`rounded-xl py-4 items-center justify-center shadow shadow-indigo-500/40 ${
-              loading ? 'bg-indigo-300' : 'bg-indigo-600 active:bg-indigo-700'
-            }`}
+            className={`rounded-xl py-4 items-center justify-center shadow shadow-indigo-500/40 ${loading ? 'bg-indigo-300' : 'bg-indigo-600 active:bg-indigo-700'
+              }`}
           >
             {loading ? (
               <ActivityIndicator size="small" color="#ffffff" />

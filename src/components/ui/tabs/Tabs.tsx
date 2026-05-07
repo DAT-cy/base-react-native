@@ -1,10 +1,11 @@
 import React, { useState, createContext, useContext } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, ViewStyle } from 'react-native';
+import { View, Text, TouchableOpacity } from 'react-native';
+import { cn } from '@/utils/helper';
 
-export function Tabs({ defaultValue, children, style }: { defaultValue?: string; children: React.ReactNode; style?: ViewStyle }) {
+export function Tabs({ defaultValue, children, className }: { defaultValue?: string; children: React.ReactNode; className?: string }) {
   const [activeTab, setActiveTab] = useState(defaultValue ?? '');
   return (
-    <View style={style}>
+    <View className={className}>
       <TabsContext.Provider value={{ activeTab, setActiveTab }}>
         {children}
       </TabsContext.Provider>
@@ -12,34 +13,33 @@ export function Tabs({ defaultValue, children, style }: { defaultValue?: string;
   );
 }
 
-// Simple context (inline for simplicity)
 const TabsContext = createContext<{ activeTab: string; setActiveTab: (v: string) => void }>({
   activeTab: '',
   setActiveTab: () => {},
 });
 
-export function TabsList({ children, style }: { children: React.ReactNode; style?: ViewStyle }) {
-  return <View style={[styles.tabsList, style]}>{children}</View>;
+export function TabsList({ children, className }: { children: React.ReactNode; className?: string }) {
+  return <View className={cn("flex-row border-b border-slate-200 gap-0", className)}>{children}</View>;
 }
 
 export function TabsTrigger({
   value,
   children,
-  style,
+  className,
 }: {
   value: string;
   children: React.ReactNode;
-  style?: ViewStyle;
+  className?: string;
 }) {
   const { activeTab, setActiveTab } = useContext(TabsContext);
   const isActive = activeTab === value;
   return (
     <TouchableOpacity
-      style={[styles.tabTrigger, isActive && styles.tabTriggerActive, style]}
+      className={cn("py-2.5 px-4 border-b-2 border-transparent", isActive && "border-slate-900", className)}
       onPress={() => setActiveTab(value)}
       activeOpacity={0.7}
     >
-      <Text style={[styles.tabTriggerText, isActive && styles.tabTriggerTextActive]}>{children}</Text>
+      <Text className={cn("text-sm text-slate-500 font-medium", isActive && "text-slate-900")}>{children}</Text>
     </TouchableOpacity>
   );
 }
@@ -47,22 +47,13 @@ export function TabsTrigger({
 export function TabsContent({
   value,
   children,
-  style,
+  className,
 }: {
   value: string;
   children: React.ReactNode;
-  style?: ViewStyle;
+  className?: string;
 }) {
   const { activeTab } = useContext(TabsContext);
   if (activeTab !== value) return null;
-  return <View style={[styles.tabContent, style]}>{children}</View>;
+  return <View className={cn("pt-4", className)}>{children}</View>;
 }
-
-const styles = StyleSheet.create({
-  tabsList: { flexDirection: 'row', borderBottomWidth: 1, borderBottomColor: '#e5e7eb', gap: 0 },
-  tabTrigger: { paddingVertical: 10, paddingHorizontal: 16, borderBottomWidth: 2, borderBottomColor: 'transparent' },
-  tabTriggerActive: { borderBottomColor: '#222.2 47.4% 11.2%' },
-  tabTriggerText: { fontSize: 14, color: '#6b7280', fontWeight: '500' },
-  tabTriggerTextActive: { color: '#111827' },
-  tabContent: { paddingTop: 16 },
-});

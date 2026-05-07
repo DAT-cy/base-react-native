@@ -4,7 +4,7 @@ module.exports = {
     './App.{js,jsx,ts,tsx}',
     './src/**/*.{js,jsx,ts,tsx}',
   ],
-  presets: ['nativewind/preset'],
+  presets: [require('nativewind/preset')],
   theme: {
     extend: {
       // Custom colors, fonts, spacing, etc.

@@ -1,30 +1,31 @@
 import React, { useState } from 'react';
-import { Modal, View, Text, TouchableOpacity, StyleSheet, FlatList, TouchableWithoutFeedback } from 'react-native';
+import { Modal, View, Text, TouchableOpacity, TouchableWithoutFeedback } from 'react-native';
+import { cn } from '@/utils/helper';
 
 export function Select({ value, onValueChange, children }: { value?: string; onValueChange?: (v: string) => void; children: React.ReactNode }) {
   return <>{children}</>;
 }
 
-export function SelectTrigger({ children, onPress, style }: { children: React.ReactNode; onPress: () => void; style?: any }) {
+export function SelectTrigger({ children, onPress, className }: { children: React.ReactNode; onPress: () => void; className?: string }) {
   return (
-    <TouchableOpacity style={[styles.trigger, style]} onPress={onPress} activeOpacity={0.7}>
-      <Text style={styles.triggerText}>{children}</Text>
-      <Text style={styles.chevron}>▼</Text>
+    <TouchableOpacity className={cn("flex-row items-center justify-between border border-slate-300 rounded-md py-2 px-3 bg-white", className)} onPress={onPress} activeOpacity={0.7}>
+      <Text className="text-sm text-slate-900">{children}</Text>
+      <Text className="text-[10px] text-slate-500 ml-2">▼</Text>
     </TouchableOpacity>
   );
 }
 
-export function SelectValue({ placeholder, value }: { placeholder?: string; value?: string }) {
-  return <Text style={styles.valueText}>{value || placeholder}</Text>;
+export function SelectValue({ placeholder, value, className }: { placeholder?: string; value?: string; className?: string }) {
+  return <Text className={cn("text-sm text-slate-900", className)}>{value || placeholder}</Text>;
 }
 
 export function SelectContent({ visible, onClose, children }: { visible: boolean; onClose: () => void; children: React.ReactNode }) {
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
       <TouchableWithoutFeedback onPress={onClose}>
-        <View style={styles.overlay}>
+        <View className="flex-1 bg-black/40 justify-end">
           <TouchableWithoutFeedback>
-            <View style={styles.content}>{children}</View>
+            <View className="bg-white rounded-t-2xl pb-8 max-h-[60%]">{children}</View>
           </TouchableWithoutFeedback>
         </View>
       </TouchableWithoutFeedback>
@@ -32,38 +33,25 @@ export function SelectContent({ visible, onClose, children }: { visible: boolean
   );
 }
 
-export function SelectItem({ value, children, onPress }: { value: string; children: React.ReactNode; onPress: () => void }) {
+export function SelectItem({ value, children, onPress, className }: { value: string; children: React.ReactNode; onPress: () => void; className?: string }) {
   return (
-    <TouchableOpacity style={styles.item} onPress={onPress} activeOpacity={0.7}>
-      <Text style={styles.itemText}>{children}</Text>
+    <TouchableOpacity className={cn("py-3 px-4", className)} onPress={onPress} activeOpacity={0.7}>
+      <Text className="text-sm text-slate-900">{children}</Text>
     </TouchableOpacity>
   );
 }
 
-export function SelectLabel({ children }: { children: React.ReactNode }) {
-  return <Text style={styles.selectLabel}>{children}</Text>;
+export function SelectLabel({ children, className }: { children: React.ReactNode; className?: string }) {
+  return <Text className={cn("text-xs font-semibold text-slate-500 py-2 px-4", className)}>{children}</Text>;
 }
-export function SelectGroup({ children }: { children: React.ReactNode }) {
-  return <View>{children}</View>;
+export function SelectGroup({ children, className }: { children: React.ReactNode; className?: string }) {
+  return <View className={className}>{children}</View>;
 }
-export function SelectSeparator() {
-  return <View style={styles.separator} />;
+export function SelectSeparator({ className }: { className?: string }) {
+  return <View className={cn("h-[1px] bg-slate-200", className)} />;
 }
 export function SelectItemText({ children }: { children: React.ReactNode }) {
   return <Text>{children}</Text>;
 }
 export function SelectScrollDownButton() { return null; }
 export function SelectScrollUpButton() { return null; }
-
-const styles = StyleSheet.create({
-  overlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.4)', justifyContent: 'flex-end' },
-  content: { backgroundColor: '#fff', borderTopLeftRadius: 16, borderTopRightRadius: 16, paddingBottom: 32, maxHeight: '60%' },
-  trigger: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderWidth: 1, borderColor: '#d1d5db', borderRadius: 6, paddingVertical: 8, paddingHorizontal: 12, backgroundColor: '#fff' },
-  triggerText: { fontSize: 14, color: '#111827' },
-  chevron: { fontSize: 10, color: '#6b7280', marginLeft: 8 },
-  valueText: { fontSize: 14, color: '#111827' },
-  item: { paddingVertical: 12, paddingHorizontal: 16 },
-  itemText: { fontSize: 14, color: '#111827' },
-  selectLabel: { fontSize: 12, fontWeight: '600', color: '#6b7280', paddingVertical: 8, paddingHorizontal: 16 },
-  separator: { height: 1, backgroundColor: '#e5e7eb' },
-});

@@ -1,29 +1,34 @@
 import React, { useState } from 'react';
-import { Modal, View, Text, TouchableOpacity, StyleSheet, TouchableWithoutFeedback } from 'react-native';
+import { Modal, View, Text, TouchableOpacity, TouchableWithoutFeedback } from 'react-native';
+import { cn } from '@/utils/helper';
 
 export function DropdownMenu({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
 }
 
-export function DropdownMenuTrigger({ children, onPress }: { children: React.ReactNode; onPress: () => void }) {
-  return <TouchableOpacity onPress={onPress}>{children}</TouchableOpacity>;
+export function DropdownMenuTrigger({ children, onPress, className }: { children: React.ReactNode; onPress: () => void; className?: string }) {
+  return <TouchableOpacity onPress={onPress} className={className}>{children}</TouchableOpacity>;
 }
 
 export function DropdownMenuContent({
   visible,
   onClose,
   children,
+  className
 }: {
   visible: boolean;
   onClose: () => void;
   children: React.ReactNode;
+  className?: string;
 }) {
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
       <TouchableWithoutFeedback onPress={onClose}>
-        <View style={styles.overlay}>
+        <View className="flex-1">
           <TouchableWithoutFeedback>
-            <View style={styles.content}>{children}</View>
+            <View className={cn("absolute top-24 left-4 bg-white rounded-lg border border-slate-200 py-1.5 px-1 min-w-[180px] shadow-sm elevation-4", className)}>
+              {children}
+            </View>
           </TouchableWithoutFeedback>
         </View>
       </TouchableWithoutFeedback>
@@ -31,22 +36,22 @@ export function DropdownMenuContent({
   );
 }
 
-export function DropdownMenuItem({ children, onPress }: { children: React.ReactNode; onPress?: () => void }) {
+export function DropdownMenuItem({ children, onPress, className }: { children: React.ReactNode; onPress?: () => void; className?: string }) {
   return (
-    <TouchableOpacity style={styles.item} onPress={onPress} activeOpacity={0.7}>
-      <Text style={styles.itemText}>{children}</Text>
+    <TouchableOpacity className={cn("py-2 px-3 flex-row items-center", className)} onPress={onPress} activeOpacity={0.7}>
+      <Text className="text-sm text-slate-900">{children}</Text>
     </TouchableOpacity>
   );
 }
 
-export function DropdownMenuLabel({ children }: { children: React.ReactNode }) {
-  return <Text style={styles.label}>{children}</Text>;
+export function DropdownMenuLabel({ children, className }: { children: React.ReactNode; className?: string }) {
+  return <Text className={cn("text-xs font-semibold text-slate-500 py-1 px-3 uppercase", className)}>{children}</Text>;
 }
-export function DropdownMenuSeparator() {
-  return <View style={styles.separator} />;
+export function DropdownMenuSeparator({ className }: { className?: string }) {
+  return <View className={cn("h-[1px] bg-slate-200 my-1", className)} />;
 }
-export function DropdownMenuGroup({ children }: { children: React.ReactNode }) {
-  return <View>{children}</View>;
+export function DropdownMenuGroup({ children, className }: { children: React.ReactNode; className?: string }) {
+  return <View className={className}>{children}</View>;
 }
 export function DropdownMenuCheckboxItem() { return null; }
 export function DropdownMenuRadioGroup() { return null; }
@@ -55,12 +60,3 @@ export function DropdownMenuShortcut() { return null; }
 export function DropdownMenuSub() { return null; }
 export function DropdownMenuSubContent() { return null; }
 export function DropdownMenuSubTrigger() { return null; }
-
-const styles = StyleSheet.create({
-  overlay: { flex: 1 },
-  content: { position: 'absolute', top: 100, left: 16, backgroundColor: '#fff', borderRadius: 8, borderWidth: 1, borderColor: '#e5e7eb', paddingVertical: 6, paddingHorizontal: 4, minWidth: 180, shadowColor: '#000', shadowOpacity: 0.1, shadowRadius: 8, elevation: 4 },
-  item: { paddingVertical: 8, paddingHorizontal: 12, flexDirection: 'row', alignItems: 'center' },
-  itemText: { fontSize: 14, color: '#111827' },
-  label: { fontSize: 12, fontWeight: '600', color: '#6b7280', paddingVertical: 4, paddingHorizontal: 12, textTransform: 'uppercase' },
-  separator: { height: 1, backgroundColor: '#e5e7eb', marginVertical: 4 },
-});

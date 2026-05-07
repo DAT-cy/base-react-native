@@ -1,26 +1,19 @@
 import React from 'react';
-import { View, StyleSheet, ViewStyle } from 'react-native';
+import { View } from 'react-native';
+import { cn } from '@/utils/helper';
 
-export function ResizablePanelGroup({ direction = 'horizontal', children, style }: { direction?: 'horizontal' | 'vertical'; children: React.ReactNode; style?: ViewStyle }) {
+export function ResizablePanelGroup({ direction = 'horizontal', children, className }: { direction?: 'horizontal' | 'vertical'; children: React.ReactNode; className?: string }) {
   return (
-    <View style={[styles.group, direction === 'vertical' && styles.vertical, style]}>
+    <View className={cn("flex-row", direction === 'vertical' && "flex-col", className)}>
       {children}
     </View>
   );
 }
 
-export function ResizableHandle({ withHandle }: { withHandle?: boolean }) {
+export function ResizableHandle({ withHandle, className }: { withHandle?: boolean; className?: string }) {
   return (
-    <View style={[styles.handle, withHandle && styles.handleWithHandle]}>
-      {withHandle && <View style={styles.handleBar} />}
+    <View className={cn("bg-slate-200 flex-row items-center justify-center", withHandle && "bg-transparent", className)}>
+      {withHandle && <View className="w-1 h-6 bg-slate-300 rounded-sm" />}
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  group: { flexDirection: 'row' },
-  vertical: { flexDirection: 'column' },
-  handle: { backgroundColor: '#e5e7eb', flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
-  handleWithHandle: { backgroundColor: 'transparent' },
-  handleBar: { width: 4, height: 24, backgroundColor: '#d1d5db', borderRadius: 2 },
-});

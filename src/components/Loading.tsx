@@ -1,5 +1,5 @@
 import React from 'react';
-import { ActivityIndicator, View, StyleSheet } from 'react-native';
+import { ActivityIndicator, View } from 'react-native';
 
 interface LoadingProps {
   size?: 'small' | 'large';
@@ -8,16 +8,8 @@ interface LoadingProps {
 
 export default function Loading({ size = 'large', color = '#3b82f6' }: LoadingProps) {
   return (
-    <View style={styles.container}>
+    <View className="flex-1 justify-center items-center">
       <ActivityIndicator size={size} color={color} />
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-});

@@ -1,83 +1,83 @@
 import React from 'react';
-import {
-  TouchableOpacity,
-  Text,
-  StyleSheet,
-  ViewStyle,
-  ActivityIndicator,
-} from 'react-native';
+import { TouchableOpacity, Text, ActivityIndicator } from 'react-native';
+import { cva, type VariantProps } from 'class-variance-authority';
+import { cn } from '@/utils/helper';
 
-type ButtonVariant = 'default' | 'destructive' | 'outline' | 'secondary' | 'ghost' | 'link';
-type ButtonSize = 'default' | 'sm' | 'lg' | 'icon';
+const buttonVariants = cva(
+  "flex-row items-center justify-center rounded-lg border",
+  {
+    variants: {
+      variant: {
+        default: "bg-indigo-500 border-transparent",
+        destructive: "bg-red-600 border-transparent",
+        outline: "bg-transparent border-slate-300",
+        secondary: "bg-slate-100 border-transparent",
+        ghost: "bg-transparent border-transparent",
+        link: "bg-transparent border-transparent",
+      },
+      size: {
+        default: "py-2.5 px-4",
+        sm: "py-1.5 px-3",
+        lg: "py-3.5 px-6",
+        icon: "p-2",
+      },
+    },
+    defaultVariants: {
+      variant: "default",
+      size: "default",
+    },
+  }
+);
 
-const variantStyles: Record<ButtonVariant, { bg: string; text: string; border: string }> = {
-  default: { bg: '#6366f1', text: '#ffffff', border: 'transparent' },
-  destructive: { bg: '#dc2626', text: '#ffffff', border: 'transparent' },
-  outline: { bg: 'transparent', text: '#374151', border: '#d1d5db' },
-  secondary: { bg: '#f3f4f6', text: '#374151', border: 'transparent' },
-  ghost: { bg: 'transparent', text: '#374151', border: 'transparent' },
-  link: { bg: 'transparent', text: '#6366f1', border: 'transparent' },
-};
+const buttonTextVariants = cva(
+  "font-semibold text-sm",
+  {
+    variants: {
+      variant: {
+        default: "text-white",
+        destructive: "text-white",
+        outline: "text-slate-700",
+        secondary: "text-slate-700",
+        ghost: "text-slate-700",
+        link: "text-indigo-500",
+      },
+    },
+    defaultVariants: {
+      variant: "default",
+    },
+  }
+);
 
-const sizeStyles: Record<ButtonSize, ViewStyle> = {
-  default: { paddingVertical: 10, paddingHorizontal: 16 },
-  sm: { paddingVertical: 6, paddingHorizontal: 12 },
-  lg: { paddingVertical: 14, paddingHorizontal: 24 },
-  icon: { paddingVertical: 8, paddingHorizontal: 8 },
-};
-
-interface ButtonProps extends React.ComponentProps<typeof TouchableOpacity> {
-  variant?: ButtonVariant;
-  size?: ButtonSize;
+export interface ButtonProps 
+  extends React.ComponentProps<typeof TouchableOpacity>, 
+    VariantProps<typeof buttonVariants> {
   loading?: boolean;
+  className?: string;
+  textClassName?: string;
 }
 
 export function Button({
-  variant = 'default',
-  size = 'default',
+  className,
+  variant,
+  size,
   loading,
   disabled,
   children,
-  style,
+  textClassName,
   ...props
 }: ButtonProps) {
-  const vs = variantStyles[variant];
-
   return (
     <TouchableOpacity
-      style={[
-        styles.base,
-        { backgroundColor: vs.bg, borderColor: vs.border },
-        sizeStyles[size],
-        (disabled || loading) && styles.disabled,
-        style,
-      ]}
+      className={cn(buttonVariants({ variant, size }), (disabled || loading) && "opacity-50", className)}
       disabled={disabled || loading}
       activeOpacity={0.7}
       {...props}
     >
       {loading ? (
-        <ActivityIndicator size="small" color={vs.text} />
+        <ActivityIndicator size="small" color={variant === 'outline' || variant === 'ghost' || variant === 'secondary' ? '#374151' : '#ffffff'} />
       ) : (
-        <Text style={[styles.text, { color: vs.text }]}>{children}</Text>
+        <Text className={cn(buttonTextVariants({ variant }), textClassName)}>{children}</Text>
       )}
     </TouchableOpacity>
   );
 }
-
-const styles = StyleSheet.create({
-  base: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: 8,
-    borderWidth: 1,
-  },
-  text: {
-    fontSize: 14,
-    fontWeight: '600',
-  },
-  disabled: {
-    opacity: 0.5,
-  },
-});

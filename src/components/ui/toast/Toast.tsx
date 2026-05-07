@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useCallback, useRef } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, Animated } from 'react-native';
+import { View, Text, Animated } from 'react-native';
+import { cn } from '@/utils/helper';
 
 type ToastVariant = 'default' | 'destructive';
 
@@ -41,7 +42,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
 
 export function ToastViewport({ toasts, onDismiss }: { toasts: Toast[]; onDismiss: (id: string) => void }) {
   return (
-    <View style={styles.viewport}>
+    <View className="absolute bottom-12 left-4 right-4 z-50">
       {toasts.map((t) => (
         <ToastItem key={t.id} toast={t} onDismiss={() => onDismiss(t.id)} />
       ))}
@@ -63,9 +64,9 @@ function ToastItem({ toast, onDismiss }: { toast: Toast; onDismiss: () => void }
   const isDestructive = toast.variant === 'destructive';
 
   return (
-    <Animated.View style={[styles.toast, isDestructive && styles.toastDestructive, { opacity: fadeAnim }]}>
-      {toast.title && <Text style={styles.toastTitle}>{toast.title}</Text>}
-      {toast.description && <Text style={styles.toastDescription}>{toast.description}</Text>}
+    <Animated.View style={{ opacity: fadeAnim }} className={cn("bg-slate-800 rounded-lg p-4 mb-2 shadow-md shadow-black/15 elevation-5", isDestructive && "bg-red-600")}>
+      {toast.title && <Text className="text-white font-semibold text-sm mb-1">{toast.title}</Text>}
+      {toast.description && <Text className="text-slate-300 text-[13px]">{toast.description}</Text>}
     </Animated.View>
   );
 }
@@ -74,18 +75,10 @@ export function Toaster() {
   return null; // ToastViewport handles rendering
 }
 
-export function Toast({ children }: { children?: React.ReactNode }) {
-  return <View>{children}</View>;
+export function Toast({ children, className }: { children?: React.ReactNode; className?: string }) {
+  return <View className={className}>{children}</View>;
 }
 export function ToastAction() { return null; }
 export function ToastClose() { return null; }
 export function ToastDescription() { return null; }
 export function ToastTitle() { return null; }
-
-const styles = StyleSheet.create({
-  viewport: { position: 'absolute', bottom: 48, left: 16, right: 16, zIndex: 9999 },
-  toast: { backgroundColor: '#1f2937', borderRadius: 8, padding: 16, marginBottom: 8, shadowColor: '#000', shadowOpacity: 0.15, shadowRadius: 8, elevation: 5 },
-  toastDestructive: { backgroundColor: '#dc2626' },
-  toastTitle: { color: '#fff', fontWeight: '600', fontSize: 14, marginBottom: 4 },
-  toastDescription: { color: '#d1d5db', fontSize: 13 },
-});

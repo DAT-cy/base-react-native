@@ -14,13 +14,13 @@ API layer dùng **Frappe REST API** (`frappe.call`) thay vì Axios — hỗ tr�
 src/
 ├── assets/                 # Hình ảnh tĩnh
 │
-├── components/            # Component dùng chung
+├── components/            # Component dùng chung các nút nhỏ xây dựng để dùng chung
 │   ├── ui/                # UI components (shadcn-style)
 │   │   ├── accordion/  ·  button/  ·  card/  ·  dialog/
 │   │   ├── dropdown-menu/  form/  ·  input/  ·  label/
 │   │   ├── navigation-menu/  resizable/  ·  select/
 │   │   ├── tabs/  ·  toast/  ·  tooltip/
-│   └── Loading.tsx
+│   └── Loading.tsxƯ
 │
 ├── config/
 │   ├── net.config.ts      # siteUrl, storage keys, getter/setter
@@ -28,18 +28,18 @@ src/
 │   ├── setting.config.ts
 │   └── settings.ts
 │
-├── features/              # Feature-sliced modules
+├── features/              # Các trang đều viết trong đây 
 │   ├── Auth/pages/Login.tsx
 │   ├── Home/pages/Home.tsx
 │   └── InappropriatePath/pages/NotFound.tsx
 │
-├── hooks/
+├── hooks/              # sử dụng các hooks chung
 │   ├── useClickOutside.ts
 │   ├── useDebounce.ts
 │   ├── useInfiniteScroll.ts
 │   └── useLoading.ts
 │
-├── layouts/
+├── layouts/              # Bố cục tổng thể của các trang quy định xem trang nào phải có những cái gì, ví dụ trang Default có cả header, menu, footer còn trang OnlyView thì không 
 │   ├── Default.tsx
 │   └── OnlyView.tsx
 │
@@ -47,14 +47,14 @@ src/
 │   ├── index.ts           # navigationService (navigate/replace/goBack)
 │   └── RootNavigator.tsx  # Stack + RootStackParamList
 │
-├── services/
+├── services/              # các hàm để gọi api (không được gọi trực tiếp từ các endpoint)
 │   ├── frappe.ts          # Frappe API client (frappe.call)
 │   └── userService.ts    # Auth API
 │
-├── stores/
-│   └── user.ts           # Zustand auth store (sid, username, login/logout)
+├── stores/              # Xử lý logic api (các hàm khác đều gọi từ đây ra không được gọi từ service)
+│   └── user.ts           
 │
-└── utils/
+└── utils/              # xử lý những hàm chung (các hàm dùng cho nhiều chỗ và không có logic api) 
     ├── auth.ts
     ├── changeLanguage.ts
     ├── get-page-title.ts
